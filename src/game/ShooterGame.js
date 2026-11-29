@@ -27,7 +27,7 @@ export default class ShooterGame extends Game {
         this.gameTimer = 0;
         this.gameTimerLimit = 20;
         this.score = 0;
-        this.winningScore = 100;
+        this.winningScore = 10;
         this.speed = 1;
     }
 
@@ -82,13 +82,20 @@ export default class ShooterGame extends Game {
                     return;
                 }
 
+                //Pontuação dos inimigos
                 if (checkCollision(projectile, enemy)) {
                     projectile.markForDeletion = true;
                     enemy.lives--;
 
+                    //Morte do inimigo e pontuação
                     if (enemy.lives <= 0) {
                         enemy.markForDeletion = true;
                         this.score += enemy.score;
+
+                        //Encerramento antecipado por vitória
+                        if (this.score >= this.winningScore) {
+                            this.gameOver = true;
+                        }
                     }
                 }
             });
