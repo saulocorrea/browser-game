@@ -21,6 +21,7 @@ export default class UI {
         context.save();
 
         this.drawAmmunitionBar(context);
+        this.drawTimer(context);
         this.drawScore(context);
 
         context.restore();
@@ -65,5 +66,12 @@ export default class UI {
                 this.game.height / 2
             );
         }
+    }
+
+    drawTimer(context) {
+        context.fillStyle = 'yellow';
+        context.font = this.fontSize + 'px ' + this.fontFamily;
+        const timeLeft = Math.max(0, this.game.gameTimerLimit - this.game.gameTimer);
+        context.fillText('Time: ' + timeLeft.toFixed(1), 20, 130);
     }
 }
