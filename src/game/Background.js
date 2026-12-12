@@ -14,8 +14,8 @@ export default class Background {
         this.layers = [this.layer1, this.layer2, this.layer3];
     }
 
-    update() {
-        this.layers.forEach(layer => layer.update());
+    update(deltaTimeSeconds) {
+        this.layers.forEach(layer => layer.update(deltaTimeSeconds));
     }
 
     draw(context) {

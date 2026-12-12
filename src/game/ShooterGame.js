@@ -40,8 +40,8 @@ export default class ShooterGame extends Game {
         }
         if (this.gameOver) return;
 
-        this.background.update();
-        this.background.layer4.update();
+        this.background.update(deltaTimeSeconds);
+        this.background.layer4.update(deltaTimeSeconds);
         this.player.update(deltaTimeSeconds);
     
         this.ammunitionTimer += deltaTimeSeconds;

@@ -9,11 +9,11 @@ export default class Layer {
         this.y = 0;
     }
 
-    update() {
+    update(deltaTimeSeconds) {
+        this.x -= this.game.speed * this.speedModifier * deltaTimeSeconds * 60;
+
         if (this.x <= -this.width) {
-            this.x = 0;
-        } else {
-            this.x -= this.game.speed * this.speedModifier;
+            this.x += this.width;
         }
     }
 
