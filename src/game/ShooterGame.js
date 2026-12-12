@@ -25,7 +25,7 @@ export default class ShooterGame extends Game {
         this.ammunitionInterval = 0.4;
         this.gameOver = false;
         this.gameTimer = 0;
-        this.gameTimerLimit = 20;
+        this.gameTimerLimit = 60; // 60 seconds
         this.score = 0;
         this.winningScore = 10;
         this.speed = 1;
