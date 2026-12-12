@@ -12,6 +12,9 @@ export default class Enemy {
         this.frameX = 0;
         this.frameY = 0;
         this.maxFrame = 37;
+        this.fps = 60;
+        this.frameInterval = 1 / this.fps;
+        this.frameTimer = 0;
     }
 
     update(deltaTimeSeconds) {
@@ -20,10 +23,16 @@ export default class Enemy {
             this.markForDeletion = true;
         }
         //sprite animation
-        if (this.frameX < this.maxFrame) {
-            this.frameX++;
-        } else {
-            this.frameX = 0;
+        this.frameTimer += deltaTimeSeconds;
+
+        while (this.frameTimer >= this.frameInterval) {
+            this.frameTimer -= this.frameInterval;
+
+            if (this.frameX < this.maxFrame) {
+                this.frameX++;
+            } else {
+                this.frameX = 0;
+            }
         }
     }
 
