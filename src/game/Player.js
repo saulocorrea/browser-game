@@ -7,6 +7,9 @@ export default class Player {
     static x = 20;
     static y = 100;
     static speed = 200;
+    static powerUpEnabled = false;
+    static powerUpTimer = 0;
+    static powerUpLimit = 10; // 10 seconds
 
     constructor(game) {
         this.game = game;
@@ -27,6 +30,9 @@ export default class Player {
         this.fps = 60;
         this.frameInterval = 1 / this.fps;
         this.frameTimer = 0;
+        this.powerUpEnabled = Player.powerUpEnabled;
+        this.powerUpTimer = Player.powerUpTimer;
+        this.powerUpLimit = Player.powerUpLimit;
     }
 
     update(deltaTimeSeconds) {
@@ -62,6 +68,11 @@ export default class Player {
 
         if (keys.includes(' ')) {
             this.shootTop();
+
+            if (this.powerUpEnabled) {
+                this.shootDown();
+            }
+
             this.game.inputHandler.keys.splice(this.game.inputHandler.keys.indexOf(' '), 1);
         }
 
@@ -78,6 +89,16 @@ export default class Player {
                 this.frameX++;
             } else {
                 this.frameX = 0;
+            }
+        }
+
+        // Power-up management
+        if (this.powerUpEnabled) {
+            this.powerUpTimer += deltaTimeSeconds;
+            if (this.powerUpTimer >= this.powerUpLimit) {
+                this.powerUpEnabled = false;
+                this.powerUpTimer = 0;
+                this.frameY = 0;
             }
         }
     }
@@ -105,8 +126,21 @@ export default class Player {
 
     shootTop() {
         if (this.game.ammunition > 0) {
-            this.projectiles.push(new Projectile(this.game, this.x + 100, this.y + 40));
+            this.projectiles.push(new Projectile(this.game, this.x + 80, this.y + 40));
             this.game.ammunition--;
         }
+    }
+
+    shootDown() {
+        if (this.game.ammunition > 0) {
+            this.projectiles.push(new Projectile(this.game, this.x + 80, this.y + 175));
+            this.game.ammunition--;
+        }
+    }
+
+    enterPowerUp() {
+        this.powerUpEnabled = true;
+        this.powerUpTimer = 0;
+        this.frameY = 1;
     }
 }

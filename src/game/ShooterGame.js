@@ -72,7 +72,7 @@ export default class ShooterGame extends Game {
                 enemy.markForDeletion = true;
 
                 if (enemy.type === 'lucky') {
-                    // Do not loss points for lucky fish
+                    this.player.enterPowerUp();
                 } else {
                     this.score -= enemy.score;
 
