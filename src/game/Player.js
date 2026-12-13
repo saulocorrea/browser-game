@@ -10,6 +10,8 @@ export default class Player {
     static powerUpEnabled = false;
     static powerUpTimer = 0;
     static powerUpLimit = 10; // 10 seconds
+    static shootInterval = 0.15; // 0.15 seconds
+    static shootTimer = 0;
 
     constructor(game) {
         this.game = game;
@@ -33,6 +35,8 @@ export default class Player {
         this.powerUpEnabled = Player.powerUpEnabled;
         this.powerUpTimer = Player.powerUpTimer;
         this.powerUpLimit = Player.powerUpLimit;
+        this.shootInterval = Player.shootInterval;
+        this.shootTimer = Player.shootTimer;
     }
 
     update(deltaTimeSeconds) {
@@ -66,14 +70,21 @@ export default class Player {
         if (this.y < 0) this.y = 0;
         if (this.y > this.sizeY) this.y = this.sizeY;
 
+        // Shooting cooldown management
+        this.shootTimer -= deltaTimeSeconds;
+
         if (keys.includes(' ')) {
-            this.shootTop();
+            if (this.shootTimer < 1e-9) {
+                this.shootTop();
+            
+                if (this.powerUpEnabled) {
+                    this.shootDown();
+                }
 
-            if (this.powerUpEnabled) {
-                this.shootDown();
+                this.shootTimer += this.shootInterval;
             }
-
-            this.game.inputHandler.keys.splice(this.game.inputHandler.keys.indexOf(' '), 1);
+        } else {
+            this.shootTimer = Math.max(0, this.shootTimer);
         }
 
         this.projectiles.forEach(projectile => projectile.update(deltaTimeSeconds));
