@@ -24,6 +24,7 @@ export default class ShooterGame extends Game {
         this.maxAmmunition = 50;
         this.ammunitionTimer = 0;
         this.ammunitionInterval = 0.4;
+        this.powerUpAmmunitionInterval = 0.1;
         this.gameOver = false;
         this.gameTimer = 0;
         this.gameTimerLimit = 60; // 60 seconds
@@ -45,12 +46,16 @@ export default class ShooterGame extends Game {
         this.background.layer4.update(deltaTimeSeconds);
         this.player.update(deltaTimeSeconds);
     
+        const ammunitionInterval = this.player.powerUpEnabled
+            ? this.powerUpAmmunitionInterval
+            : this.ammunitionInterval;
+
         this.ammunitionTimer += deltaTimeSeconds;
 
-        while (this.ammunitionTimer + 1e-9 >= this.ammunitionInterval) {
+        while (this.ammunitionTimer + 1e-9 >= ammunitionInterval) {
             this.ammunitionTimer = Math.max(
                 0,
-                this.ammunitionTimer - this.ammunitionInterval
+                this.ammunitionTimer - ammunitionInterval
             );
 
             if (this.ammunition < this.maxAmmunition) {

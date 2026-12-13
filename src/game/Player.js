@@ -142,5 +142,6 @@ export default class Player {
         this.powerUpEnabled = true;
         this.powerUpTimer = 0;
         this.frameY = 1;
+        this.game.ammunition = this.game.maxAmmunition;
     }
 }
