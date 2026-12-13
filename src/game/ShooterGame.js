@@ -8,6 +8,7 @@ import UI from '../game/UI.js';
 import Player from '../game/Player.js';
 import BasicEnemy from '../game/BasicEnemy.js';
 import IntermediateEnemy from '../game/IntermediateEnemy.js';
+import LuckyFish from './LuckyFish.js';
 
 export default class ShooterGame extends Game {
     constructor(width, height) {
@@ -27,7 +28,7 @@ export default class ShooterGame extends Game {
         this.gameTimer = 0;
         this.gameTimerLimit = 60; // 60 seconds
         this.score = 0;
-        this.winningScore = 10;
+        this.winningScore = 30;
         this.speed = 1;
     }
 
@@ -69,11 +70,18 @@ export default class ShooterGame extends Game {
 
             if (checkCollision(this.player, enemy)) {
                 enemy.markForDeletion = true;
-                this.score -= enemy.score;
 
-                if (this.score < 0) {
-                    this.gameOver = true;
+                if (enemy.type === 'lucky') {
+                    // Do not loss points for lucky fish
+                } else {
+                    this.score -= enemy.score;
+
+                    if (this.score <= 0) {
+                        this.score = 0;
+                        this.gameOver = true;
+                    }
                 }
+
                 return;
             }
 
@@ -133,10 +141,12 @@ export default class ShooterGame extends Game {
 
     addEnemy() {
         const randomize = Math.random();
-        if (randomize < 0.5) {
+        if (randomize < 0.3) {
             this.enemies.push(new BasicEnemy(this));
-        } else {
+        } else if (randomize < 0.6) {
             this.enemies.push(new IntermediateEnemy(this));
+        } else {
+            this.enemies.push(new LuckyFish(this));
         }
     }
 }
