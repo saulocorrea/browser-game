@@ -10,6 +10,8 @@ import BasicEnemy from '../game/BasicEnemy.js';
 import IntermediateEnemy from '../game/IntermediateEnemy.js';
 import LuckyFish from './LuckyFish.js';
 
+import Particle from './Particle.js';
+
 export default class ShooterGame extends Game {
     constructor(width, height) {
         super(width, height);
@@ -31,6 +33,7 @@ export default class ShooterGame extends Game {
         this.score = 0;
         this.winningScore = 30;
         this.speed = 1;
+        this.particles = [];
     }
 
     update(deltaTimeSeconds) {
@@ -45,6 +48,9 @@ export default class ShooterGame extends Game {
         this.background.update(deltaTimeSeconds);
         this.background.layer4.update(deltaTimeSeconds);
         this.player.update(deltaTimeSeconds);
+
+        this.particles.forEach(particle => particle.update(deltaTimeSeconds));
+        this.particles = this.particles.filter(particle => !particle.markedForDeletion);
     
         const ammunitionInterval = this.player.powerUpEnabled
             ? this.powerUpAmmunitionInterval
@@ -99,6 +105,13 @@ export default class ShooterGame extends Game {
                 if (checkCollision(projectile, enemy)) {
                     projectile.markForDeletion = true;
                     enemy.lives--;
+                    this.particles.push(
+                        new Particle(
+                            this,
+                            enemy.x + enemy.width * 0.5,
+                            enemy.y + enemy.height * 0.5
+                        )
+                    );
 
                     //Morte do inimigo e pontuação
                     if (enemy.lives <= 0) {
@@ -140,6 +153,7 @@ export default class ShooterGame extends Game {
         this.background.draw(context);
         this.player.draw(context);
         this.enemies.forEach(enemy => enemy.draw(context));
+        this.particles.forEach(particle => particle.draw(context));
         this.ui.draw(context);
         this.background.layer4.draw(context);
     }
