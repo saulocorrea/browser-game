@@ -1,14 +1,20 @@
 export default class UI {
     static fontSize = 25;
-    static fontFamily = 'Helvetica';
+    static fontFamily = 'Bangers, Helvetica, sans-serif';
     static ammunitionBar = {
         x: 20,
         y: 50,
         width: 10,
         height: 10,
         color: 'yellow',
+        powerUpColor: '#38bdf8',
         backgroundColor: 'gray'
     };
+    static fontColor = 'white';
+    static shadowColor = 'black';
+    static shadowOffsetX = 2;
+    static shadowOffsetY = 2;
+    static shadowBlur = 0;
 
     constructor(game) {
         this.game = game;
@@ -20,6 +26,11 @@ export default class UI {
     draw(context) {
         context.save();
 
+        context.shadowColor = UI.shadowColor;
+        context.shadowOffsetX = UI.shadowOffsetX;
+        context.shadowOffsetY = UI.shadowOffsetY;
+        context.shadowBlur = UI.shadowBlur;
+
         this.drawAmmunitionBar(context);
         this.drawTimer(context);
         this.drawScore(context);
@@ -28,6 +39,10 @@ export default class UI {
     }
 
     drawAmmunitionBar(context) {
+        context.fillStyle = UI.fontColor;
+        context.font = this.fontSize + 'px ' + this.fontFamily;
+        context.fillText('AMMUNITION', 20, 40);
+
         context.fillStyle = this.ammunitionBar.backgroundColor;
 
         context.fillRect(
@@ -36,7 +51,9 @@ export default class UI {
             this.ammunitionBar.width * this.game.maxAmmunition,
             this.ammunitionBar.height);
 
-        context.fillStyle = this.ammunitionBar.color;
+        context.fillStyle = this.game.player.powerUpEnabled
+            ? this.ammunitionBar.powerUpColor
+            : this.ammunitionBar.color;
 
         for (let i = 0; i < this.game.ammunition; i++) {
             context.fillRect(
@@ -48,13 +65,20 @@ export default class UI {
     }
 
     drawScore(context) {
-        context.fillStyle = 'yelloy';
+        context.save();
+
+        context.fillStyle = UI.fontColor;
         context.font = this.fontSize + 'px ' + this.fontFamily;
-        context.fillText('Score: ' + this.game.score, 20, 100);
+        context.fillText('SCORE: ' + this.game.score, 20, 90);
         if (this.game.gameOver) {
             context.textAlign = 'center';
             context.fillStyle = 'white';
             context.font = '50px ' + this.fontFamily;
+
+            context.shadowColor = UI.shadowColor;
+            context.shadowOffsetX = 4;
+            context.shadowOffsetY = 4;
+            context.shadowBlur = 0;
             
             const message = this.game.score >= this.game.winningScore
                 ? 'YOU WIN!'
@@ -66,12 +90,14 @@ export default class UI {
                 this.game.height / 2
             );
         }
+
+        context.restore();
     }
 
     drawTimer(context) {
-        context.fillStyle = 'yellow';
+        context.fillStyle = UI.fontColor;
         context.font = this.fontSize + 'px ' + this.fontFamily;
         const timeLeft = Math.max(0, this.game.gameTimerLimit - this.game.gameTimer);
-        context.fillText('Time: ' + timeLeft.toFixed(1), 20, 130);
+        context.fillText('TIME: ' + timeLeft.toFixed(1), 20, 120);
     }
 }
