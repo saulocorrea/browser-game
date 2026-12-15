@@ -50,7 +50,7 @@ export default class ShooterGame extends Game {
         this.player.update(deltaTimeSeconds);
 
         this.particles.forEach(particle => particle.update(deltaTimeSeconds));
-        this.particles = this.particles.filter(particle => !particle.markedForDeletion);
+        this.particles = this.particles.filter(particle => !particle.markForDeletion);
     
         const ammunitionInterval = this.player.powerUpEnabled
             ? this.powerUpAmmunitionInterval
@@ -156,6 +156,21 @@ export default class ShooterGame extends Game {
         this.particles.forEach(particle => particle.draw(context));
         this.ui.draw(context);
         this.background.layer4.draw(context);
+
+        if (this.debug) {
+            context.save();
+
+            context.font = '20px Arial';
+            context.fillStyle = 'white';
+
+            context.fillText(
+                'Particles: ' + this.particles.length,
+                20,
+                160
+            );
+
+            context.restore();
+        }
     }
 
     addEnemy() {

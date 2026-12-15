@@ -2,6 +2,7 @@ export default class Particle {
     static spriteSize = 50;
     static spriteColumns = 3;
     static spriteRows = 3;
+    static gravity = 500; // pixels per second squared
 
     constructor(game, x, y) {
         this.game = game;
@@ -20,12 +21,26 @@ export default class Particle {
         this.speedX = Math.random() * 360 - 180;
         this.speedY = Math.random() * -300;
 
-        this.markedForDeletion = false;
+        this.gravity = Particle.gravity;
+
+        this.markForDeletion = false;
     }
 
     update(deltaTimeSeconds) {
+        // Um novo conceito de programação: Semi-implicit Euler
+        // O método que acabamos de implementar é conhecido como integração de Euler semi-implícita.
+        this.speedY += this.gravity * deltaTimeSeconds;
+
         this.x += this.speedX * deltaTimeSeconds;
         this.y += this.speedY * deltaTimeSeconds;
+
+        if (
+            this.y > this.game.height ||
+            this.x + this.size < 0 ||
+            this.x > this.game.width
+        ) {
+            this.markForDeletion = true;
+        }
     }
 
     draw(context) {
