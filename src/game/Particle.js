@@ -3,6 +3,9 @@ export default class Particle {
     static spriteColumns = 3;
     static spriteRows = 3;
     static gravity = 500; // pixels per second squared
+    static maxBounces = 2;
+    static restitution = 0.6;
+    static groundMargin = 80;
 
     constructor(game, x, y) {
         this.game = game;
@@ -24,6 +27,11 @@ export default class Particle {
         this.gravity = Particle.gravity;
 
         this.markForDeletion = false;
+        
+        this.maxBounces = Particle.maxBounces;
+        this.groundMargin = Particle.groundMargin;
+        this.restitution = Particle.restitution;
+        this.bounced = 0;
     }
 
     update(deltaTimeSeconds) {
@@ -34,6 +42,19 @@ export default class Particle {
         this.x += this.speedX * deltaTimeSeconds;
         this.y += this.speedY * deltaTimeSeconds;
 
+        // Bouncing logic
+        const groundY = this.game.height - this.groundMargin;
+        if (
+            this.y + this.size > groundY &&
+            this.speedY > 0 &&
+            this.bounced < this.maxBounces
+        ) {
+            this.y = groundY - this.size;
+            this.speedY *= -this.restitution;
+            this.bounced++;
+        }
+
+        // Mark for deletion if out of bounds
         if (
             this.y > this.game.height ||
             this.x + this.size < 0 ||
